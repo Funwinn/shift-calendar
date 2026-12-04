@@ -10,7 +10,7 @@
 .month-arrow { display: flex; align-items: center; justify-content: center; width: 36px; height: 40px; color: var(--accent); }
 .arrow { width: 9px; height: 9px; border-top: 1.6px solid currentColor; border-right: 1.6px solid currentColor; transform: rotate(45deg); }
 .previous { transform: rotate(-135deg); }
-.today-button { min-height: 34px; padding: 0 10px; background: var(--accent-soft); border-radius: 10px; color: var(--accent); font-size: 13px; font-weight: 650; }
+.today-button { display: flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 10px; background: var(--accent-soft); border-radius: 10px; color: var(--accent); font-size: 13px; font-weight: 650; line-height: 1; white-space: nowrap; }
 .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .week-head { border-bottom: 1px solid var(--line); padding-bottom: 5px; color: var(--secondary); text-align: center; font-size: 12px; }
 .weekend { color: var(--accent); }

@@ -13,7 +13,7 @@
       </view>
       <view class="month-actions">
         <button class="month-arrow tap" bindtap="previousMonth" disabled="{{atStart}}" aria-label="上个月"><view class="arrow previous" /></button>
-        <button class="today-button tap" bindtap="goToday">今天</button>
+        <button class="today-button tap" bindtap="goToday"><text>今天</text></button>
         <button class="month-arrow tap" bindtap="nextMonth" disabled="{{atEnd}}" aria-label="下个月"><view class="arrow" /></button>
       </view>
     </view>
