@@ -1,5 +1,7 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
 const config = require('../miniprogram/app.json')
 const { createStore } = require('../miniprogram/core/store')
 const { createDefaultState } = require('../miniprogram/core/defaults')
@@ -70,6 +72,18 @@ function miniProgram() {
     confirm() { const action = confirmation; confirmation = null; action({ confirm: true }) }
   }
 }
+
+test('微信转发使用固定封面和入口，分享内容不随排班数据变化', () => {
+  const app = miniProgram()
+  const calendar = app.mount('pages/calendar/index')
+  const card = calendar.onShareAppMessage()
+  assert.equal(card.title, config.window.navigationBarTitleText)
+  assert.equal(card.path, '/pages/calendar/index')
+  assert.equal(card.imageUrl, '/assets/share-card.png')
+  assert.ok(fs.existsSync(path.join(__dirname, '../miniprogram', card.imageUrl)))
+  calendar.pickMonth(change('2024-02'))
+  assert.deepEqual(calendar.onShareAppMessage(), card)
+})
 
 test('排班页面可建方案、添加自定义班次、调整周期顺序并切换方案', () => {
   const app = miniProgram()

@@ -4,6 +4,14 @@ const { calendarView, weekdays } = require('../../ui/calendar')
 Page({
   data: { weekdays, minDate: MIN_DATE, maxDate: MAX_DATE, cells: [], events: [], detail: null },
 
+  onShareAppMessage() {
+    return {
+      title: '颠倒日历',
+      path: '/pages/calendar/index',
+      imageUrl: '/assets/share-card.png'
+    }
+  },
+
   onShow() {
     this.today = clampDate(todayKey())
     this.renderDate(this.data.selectedDate || this.today)

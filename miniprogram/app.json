@@ -10,7 +10,7 @@
     "pages/restore/index"
   ],
   "window": {
-    "navigationBarTitleText": "倒班日历",
+    "navigationBarTitleText": "颠倒日历",
     "navigationBarBackgroundColor": "@navigationBackground",
     "navigationBarTextStyle": "@navigationText",
     "backgroundColor": "@pageBackground"

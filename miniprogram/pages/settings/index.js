@@ -26,7 +26,7 @@ Page({
     try {
       if (typeof wx.shareFileMessage !== 'function') throw new Error('当前微信版本无法发送文件，可使用复制 JSON')
       const data = getApp().store.exportBackup()
-      const fileName = '倒班日历-备份.json'
+      const fileName = '颠倒日历-备份.json'
       const filePath = `${wx.env.USER_DATA_PATH}/${fileName}`
       wx.getFileSystemManager().writeFileSync(filePath, data, 'utf8')
       this.sharing = true

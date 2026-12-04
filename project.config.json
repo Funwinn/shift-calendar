@@ -1,7 +1,7 @@
 {
   "appid": "wxff113fec870f9257",
   "projectname": "shift-calendar",
-  "description": "倒班日历",
+  "description": "颠倒日历",
   "compileType": "miniprogram",
   "miniprogramRoot": "miniprogram/",
   "setting": {
