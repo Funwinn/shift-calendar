@@ -1,0 +1,46 @@
+<view wx:if="{{plan}}" class="screen editor">
+  <view class="title">{{title}}</view>
+  <view class="intro" wx:if="{{isTemplate || plan.id === 'thermal-10'}}">核对基准日期和周期位置。模板中的上下班时间可按实际情况修改。</view>
+
+  <view class="section group">
+    <view class="field"><text class="field-label">方案名称</text><input class="input" value="{{plan.name}}" maxlength="30" placeholder="例如 四班三倒" placeholder-class="placeholder" bindinput="inputName" aria-label="方案名称" /></view>
+    <picker class="row" mode="date" value="{{plan.anchorDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="pickDate">
+      <view class="row picker-row"><text class="row-main">基准日期</text><text class="row-value">{{plan.anchorDate}}</text><view class="chevron" /></view>
+    </picker>
+    <picker class="row" range="{{positions}}" value="{{plan.anchorPosition - 1}}" bindchange="pickAnchor">
+      <view class="row picker-row"><text class="row-main">基准日对应</text><text class="row-value">第 {{plan.anchorPosition}} 天</text><view class="chevron" /></view>
+    </picker>
+  </view>
+
+  <view class="section">
+    <view class="section-head"><view class="section-title">班次类型</view><button class="link tap" bindtap="editShift">＋ 添加班次</button></view>
+    <view class="group">
+      <button wx:for="{{shifts}}" wx:key="id" class="row row-action tap" data-id="{{item.id}}" bindtap="editShift">
+        <view class="dot" style="--mark: {{item.color}};" /><text class="row-main one-line">{{item.name}}</text>
+        <text class="row-value shift-hours">{{item.hours}}</text><view class="chevron" />
+      </button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">周期顺序</view>
+    <view class="group">
+      <view class="row length-row">
+        <text class="row-main">循环天数</text>
+        <input class="field-input" type="number" maxlength="3" value="{{lengthInput}}" bindinput="inputLength" bindconfirm="applyLength" confirm-type="done" aria-label="循环天数" />
+        <text class="muted">天</text><button class="link tap" bindtap="applyLength">应用</button>
+      </view>
+      <view wx:for="{{cycle}}" wx:key="day" class="row cycle-row">
+        <text class="cycle-day">第 {{item.day}} 天</text>
+        <picker class="row-main" range="{{plan.shifts}}" range-key="name" value="{{item.shiftIndex}}" data-index="{{index}}" bindchange="pickCycleShift">
+          <view class="cycle-picker"><view class="dot" style="--mark: {{item.color}};" /><text class="one-line">{{item.name}}</text><view class="chevron" /></view>
+        </picker>
+        <button class="reorder tap" data-index="{{index}}" data-direction="-1" disabled="{{index === 0}}" bindtap="moveDay" aria-label="上移第 {{index + 1}} 天">↑</button>
+        <button class="reorder tap" data-index="{{index}}" data-direction="1" disabled="{{index === cycle.length - 1}}" bindtap="moveDay" aria-label="下移第 {{index + 1}} 天">↓</button>
+      </view>
+    </view>
+    <view class="hint">点班次名称可替换，用箭头可调整顺序。</view>
+  </view>
+
+  <view class="footer"><button class="primary tap" bindtap="savePlan">保存方案</button></view>
+</view>

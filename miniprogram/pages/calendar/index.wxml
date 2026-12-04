@@ -1,0 +1,73 @@
+<view wx:if="{{detail}}" class="calendar-page">
+  <view class="month-section">
+    <view class="calendar-header">
+      <view class="row-main">
+        <picker mode="date" fields="month" start="{{minDate}}" end="{{maxDate}}" value="{{selectedDate}}" bindchange="pickMonth" aria-label="跳转到指定年月">
+          <view class="month-heading tap">
+            <text>{{monthNumber}}月</text><text class="year">{{year}}年</text><view class="down-arrow" />
+          </view>
+        </picker>
+        <button class="plan-link tap" bindtap="openPlans" aria-label="当前排班方案 {{planName}}，前往排班管理">
+          <text class="one-line">{{planName}}</text><view class="chevron" />
+        </button>
+      </view>
+      <view class="month-actions">
+        <button class="month-arrow tap" bindtap="previousMonth" disabled="{{atStart}}" aria-label="上个月"><view class="arrow previous" /></button>
+        <button class="today-button tap" bindtap="goToday">今天</button>
+        <button class="month-arrow tap" bindtap="nextMonth" disabled="{{atEnd}}" aria-label="下个月"><view class="arrow" /></button>
+      </view>
+    </view>
+
+    <view class="grid week-head" aria-hidden="true">
+      <text wx:for="{{weekdays}}" wx:key="*this" class="{{index >= 5 ? 'weekend' : ''}}">{{item}}</text>
+    </view>
+    <view class="grid dates" bindtouchstart="startSwipe" bindtouchend="endSwipe" bindtouchcancel="cancelSwipe">
+      <block wx:for="{{cells}}" wx:key="date">
+        <view wx:if="{{item.disabled}}" class="date-cell" aria-hidden="true" />
+        <button wx:else class="date-cell {{item.outside ? 'outside' : ''}} {{item.selected ? 'selected-day' : ''}}" data-date="{{item.date}}" bindtap="selectDate" aria-label="{{item.ariaLabel}}" hover-class="tap-down">
+          <view class="day-number {{item.today ? 'is-today' : ''}}">{{item.day}}</view>
+          <text class="lunar {{item.festival ? 'festival' : ''}}">{{item.lunar}}</text>
+          <view class="day-shift" style="border-color: {{item.color}};">
+            <text class="one-line">{{item.shiftName}}</text><text wx:if="{{item.hasOvertime}}" class="overtime-symbol">+</text>
+          </view>
+          <view wx:if="{{item.hasEvent}}" class="event-indicator" />
+        </button>
+      </block>
+    </view>
+
+    <view class="monthly-stats" aria-label="当月排班统计">
+      <view class="stat"><text class="stat-number">{{summary.workDays}}<text class="stat-unit">天</text></text><text class="stat-label">工作</text></view>
+      <view class="stat"><text class="stat-number">{{summary.restDays}}<text class="stat-unit">天</text></text><text class="stat-label">休息／请假</text></view>
+      <view class="stat"><text class="stat-number">{{summary.hours}}<text class="stat-unit">小时</text></text><text class="stat-label">预计工时</text></view>
+    </view>
+  </view>
+
+  <view class="day-section">
+    <view wx:if="{{readIssue}}" class="hint issue">{{readIssue}}</view>
+    <view class="section-head">
+      <view class="row-main"><view class="detail-date">{{detail.title}}</view><view class="detail-lunar">{{detail.lunarLabel}}</view></view>
+      <button class="link tap" bindtap="editChange">{{detail.adjusted ? '编辑调整' : '调整班次'}}</button>
+    </view>
+    <view class="work-detail">
+      <view class="dot" style="--mark: {{detail.color}};" />
+      <view class="row-main">
+        <view class="work-title wrap">{{detail.shiftName}}<text wx:if="{{detail.original}}" class="original-shift">原 {{detail.original}}</text></view>
+        <view class="row-sub">{{detail.timeLabel || '无班次工时'}} · 周期第{{detail.position}}天</view>
+        <view wx:if="{{detail.note}}" class="row-sub wrap">{{detail.note}}</view>
+      </view>
+      <text wx:if="{{detail.overtime}}" class="tag">加班 {{detail.overtime}}</text>
+    </view>
+    <view class="event-section">
+      <view class="section-head">
+        <view class="section-title">个人日程</view>
+        <button class="link tap" bindtap="openEvent">＋ 添加</button>
+      </view>
+      <view wx:if="{{!events.length}}" class="empty-events">当天没有个人日程</view>
+      <button wx:for="{{events}}" wx:key="id" class="row row-action event-row tap" data-id="{{item.id}}" bindtap="openEvent">
+        <view class="dot" style="--mark: {{item.color}};" />
+        <view class="row-main"><view class="wrap">{{item.title}}</view><view wx:if="{{item.note}}" class="row-sub wrap">{{item.note}}</view></view>
+        <text class="row-time">{{item.timeLabel}}</text><view class="chevron" />
+      </button>
+    </view>
+  </view>
+</view>

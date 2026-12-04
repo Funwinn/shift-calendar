@@ -1,0 +1,34 @@
+<import src="../../ui/palette.wxml" />
+<view wx:if="{{draft}}" class="screen editor">
+  <view class="title">{{editing ? '编辑日程' : '添加日程'}}</view>
+
+  <view class="section group">
+    <view class="field"><text class="field-label">标题</text><input class="input" value="{{draft.title}}" maxlength="60" placeholder="例如 力量训练" placeholder-class="placeholder" bindinput="inputTitle" aria-label="日程标题" /></view>
+    <picker class="row" mode="date" start="{{minDate}}" end="{{maxDate}}" value="{{draft.date}}" bindchange="pickDate">
+      <view class="row row-main"><text class="row-main">日期</text><text class="row-value">{{draft.date}}</text><view class="chevron" /></view>
+    </picker>
+    <picker class="row" mode="time" value="{{draft.start || '09:00'}}" bindchange="pickStart">
+      <view class="row row-main"><text class="row-main">开始</text><text class="row-value">{{draft.start || '全天'}}</text><view class="chevron" /></view>
+    </picker>
+    <view wx:if="{{draft.start}}" class="row">
+      <picker class="row-main" mode="time" value="{{draft.end || draft.start}}" bindchange="pickEnd">
+        <view class="row"><text class="row-main">结束</text><text class="row-value">{{draft.end || '未设定'}}</text><view class="chevron" /></view>
+      </picker>
+      <button wx:if="{{draft.end}}" class="link tap" bindtap="clearEnd">清除</button>
+    </view>
+    <view wx:if="{{draft.start}}" class="row"><button class="link tap" bindtap="clearTimes">设为全天</button></view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">颜色标签与备注</view>
+    <view class="group">
+      <view class="field"><template is="palette" data="{{colors: colors, color: draft.color}}" /></view>
+      <view class="field"><text class="field-label">备注</text><textarea class="textarea" value="{{draft.note}}" maxlength="400" placeholder="地点或待办事项（选填）" placeholder-class="placeholder" bindinput="inputNote" aria-label="日程备注" /></view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="primary tap" bindtap="saveEvent">保存日程</button>
+    <button wx:if="{{editing}}" class="destructive tap" bindtap="removeEvent">删除日程</button>
+  </view>
+</view>

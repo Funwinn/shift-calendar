@@ -1,0 +1,7 @@
+<template name="palette">
+  <view class="palette">
+    <button wx:for="{{colors}}" wx:key="value" class="swatch tap {{color === item.value ? 'selected' : ''}}" data-color="{{item.value}}" bindtap="pickColor" aria-label="{{item.name}}">
+      <view class="swatch-fill" style="background: {{item.value}};" />
+    </button>
+  </view>
+</template>

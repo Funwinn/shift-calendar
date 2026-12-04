@@ -1,0 +1,21 @@
+<view wx:if="{{ready}}" class="screen editor">
+  <view class="title">调整班次</view>
+  <view class="intro wrap">{{date}} · {{planName}} · 原班次 {{originalName}}</view>
+
+  <view class="section group">
+    <picker class="row" range="{{types}}" range-key="label" value="{{typeIndex}}" bindchange="pickType">
+      <view class="row row-main"><text class="row-main">当天安排</text><text class="row-value">{{types[typeIndex].label}}</text><view class="chevron" /></view>
+    </picker>
+    <picker wx:if="{{types[typeIndex].id === 'swap'}}" class="row" range="{{shifts}}" range-key="name" value="{{shiftIndex}}" bindchange="pickShift">
+      <view class="row row-main"><text class="row-main">替换班次</text><text class="row-value">{{shifts[shiftIndex].name}}</text><view class="chevron" /></view>
+    </picker>
+    <view class="row"><text>额外加班</text><input class="field-input" value="{{overtime}}" type="number" maxlength="4" placeholder="0" placeholder-class="placeholder" bindinput="inputOvertime" aria-label="额外加班分钟" /><text class="muted">分钟</text></view>
+    <view class="field"><text class="field-label">备注</text><textarea class="textarea" value="{{note}}" maxlength="400" placeholder="填写调整原因或交接信息（选填）" placeholder-class="placeholder" bindinput="inputNote" aria-label="调整备注" /></view>
+  </view>
+  <view class="hint">临时调整仅用于此方案的当天。加班分钟会计入预计工时。</view>
+
+  <view class="footer">
+    <button class="primary tap" bindtap="saveChange">保存调整</button>
+    <button wx:if="{{hasChange}}" class="destructive tap" bindtap="clearChange">清除调整</button>
+  </view>
+</view>

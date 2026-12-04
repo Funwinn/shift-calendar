@@ -1,0 +1,8 @@
+.plan-card { padding: 8px 14px 2px; border-radius: 14px; background: var(--surface); }
+.plan-card + .plan-card { margin-top: 9px; }
+.plan-card .row { padding: 5px 0; }
+.plan-title { font-size: 17px; font-weight: 680; }
+.plan-actions { display: flex; align-items: center; gap: 14px; }
+.plan-actions:empty { display: none; }
+.plan-actions .link { min-height: 32px; padding: 0; font-size: 13px; }
+.plan-actions .delete-link { color: var(--danger); }

@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/calendar/index",
+    "pages/plans/index",
+    "pages/settings/index",
+    "pages/plan-editor/index",
+    "pages/shift-editor/index",
+    "pages/change-editor/index",
+    "pages/event-editor/index",
+    "pages/restore/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "倒班日历",
+    "navigationBarBackgroundColor": "@navigationBackground",
+    "navigationBarTextStyle": "@navigationText",
+    "backgroundColor": "@pageBackground"
+  },
+  "darkmode": true,
+  "themeLocation": "theme.json",
+  "tabBar": {
+    "color": "@tabText",
+    "selectedColor": "@tabSelected",
+    "backgroundColor": "@navigationBackground",
+    "borderStyle": "@tabBorder",
+    "list": [
+      { "pagePath": "pages/calendar/index", "text": "日历", "iconPath": "assets/calendar.png", "selectedIconPath": "assets/calendar-active.png" },
+      { "pagePath": "pages/plans/index", "text": "排班", "iconPath": "assets/plans.png", "selectedIconPath": "assets/plans-active.png" },
+      { "pagePath": "pages/settings/index", "text": "设置", "iconPath": "assets/settings.png", "selectedIconPath": "assets/settings-active.png" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

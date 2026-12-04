@@ -1,0 +1,33 @@
+<view class="screen">
+  <view class="section-head">
+    <view class="title">排班方案</view><button class="link tap" bindtap="newPlan">＋ 新建</button>
+  </view>
+  <view class="intro">当前方案用于日历和月度工时统计。</view>
+  <view wx:if="{{readIssue}}" class="hint">{{readIssue}}</view>
+
+  <view class="section plan-list">
+    <view wx:for="{{plans}}" wx:key="id" class="plan-card">
+      <button class="row row-action tap" data-id="{{item.id}}" bindtap="editPlan" aria-label="编辑 {{item.name}}">
+        <view class="row-main">
+          <view class="plan-title wrap">{{item.name}}</view>
+          <view class="row-sub">{{item.sequence.length}} 天循环 · 基准 {{item.anchorDate}} · 第 {{item.anchorPosition}} 天</view>
+        </view>
+        <view wx:if="{{item.id === activePlanId}}" class="tag">使用中</view><view class="chevron" />
+      </button>
+      <view class="plan-actions">
+        <button wx:if="{{item.id !== activePlanId}}" class="link tap" data-id="{{item.id}}" bindtap="activatePlan">使用此方案</button>
+        <button wx:if="{{plans.length > 1}}" class="link delete-link tap" data-id="{{item.id}}" bindtap="deletePlan">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="group">
+      <button class="row row-action tap" bindtap="useTemplate">
+        <view class="row-main"><view>使用火电厂 10 天模板</view><view class="row-sub">以前夜班、白班、后夜班和休息开始设置</view></view>
+        <view class="chevron" />
+      </button>
+    </view>
+    <view class="hint">调班、请假或加班可在日历选中日期后设置。</view>
+  </view>
+</view>

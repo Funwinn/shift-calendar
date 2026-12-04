@@ -1,0 +1,26 @@
+<view class="screen">
+  <view class="title">设置</view>
+  <view class="intro">排班与日程保存在当前设备的微信小程序中。</view>
+
+  <view class="section">
+    <view class="section-title">外观</view>
+    <view class="group"><view class="row"><text class="row-main">浅色与深色模式</text><text class="row-value">跟随系统</text></view></view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">数据备份</view>
+    <view wx:if="{{readIssue}}" class="hint issue">{{readIssue}}</view>
+    <view wx:else class="hint">{{planCount}} 套方案 · {{changeCount}} 条临时调整 · {{eventCount}} 条个人日程</view>
+    <view class="group">
+      <button class="row row-action tap" bindtap="copyBackup" disabled="{{!!readIssue}}"><text class="row-main">复制 JSON</text><view class="chevron" /></button>
+      <button class="row row-action tap" bindtap="shareBackup" disabled="{{!!readIssue}}"><text class="row-main">导出 JSON 文件</text><view class="chevron" /></button>
+      <button class="row row-action tap" bindtap="openRestore"><text class="row-main">恢复 JSON 备份</text><view class="chevron" /></button>
+    </view>
+    <view class="hint">换设备或清理微信数据前，请把备份另存到你能访问的位置。</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">日历范围</view>
+    <view class="group"><view class="row"><text class="row-main">公历、农历与节日</text><text class="row-value">1901—2100 年</text></view></view>
+  </view>
+</view>

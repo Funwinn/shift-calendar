@@ -1,0 +1,27 @@
+<import src="../../ui/palette.wxml" />
+<view wx:if="{{draft}}" class="screen editor">
+  <view class="title">{{canRemove ? '编辑班次' : '添加班次'}}</view>
+  <view class="section group">
+    <view class="field"><text class="field-label">班次名称</text><input class="input" value="{{draft.name}}" maxlength="12" placeholder="例如 前夜班" placeholder-class="placeholder" bindinput="inputName" aria-label="班次名称" /></view>
+    <view class="row"><text class="row-main">休息类型</text><switch color="#527F88" checked="{{draft.isRest}}" bindchange="setRest" aria-label="休息类型" /></view>
+    <block wx:if="{{!draft.isRest}}">
+      <picker class="row" mode="time" value="{{draft.start}}" bindchange="pickStart"><view class="row row-main"><text class="row-main">上班时间</text><text class="row-value">{{draft.start}}</text><view class="chevron" /></view></picker>
+      <picker class="row" mode="time" value="{{draft.end}}" bindchange="pickEnd"><view class="row row-main"><text class="row-main">下班时间</text><text class="row-value">{{draft.end}}</text><view class="chevron" /></view></picker>
+    </block>
+  </view>
+  <view wx:if="{{!draft.isRest}}" class="hint">下班早于上班时间时，按次日下班计算。</view>
+
+  <view class="section">
+    <view class="section-title">班次颜色</view>
+    <view class="group">
+      <view class="field"><template is="palette" data="{{colors: colors, color: draft.color}}" /></view>
+      <view class="row"><text>自定义颜色</text><input class="field-input" value="{{draft.color}}" maxlength="7" bindinput="inputColor" placeholder="#587E9E" placeholder-class="placeholder" aria-label="自定义颜色，十六进制" /></view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <button class="primary tap" bindtap="saveShift">完成</button>
+    <button wx:if="{{canRemove && !inCycle}}" class="destructive tap" bindtap="removeShift">删除班次</button>
+    <view wx:if="{{inCycle}}" class="hint">如需删除此班次，请先替换周期中使用它的日期。</view>
+  </view>
+</view>

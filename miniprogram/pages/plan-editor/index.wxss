@@ -1,0 +1,8 @@
+.picker-row { width: 100%; }
+.shift-hours { font-size: 13px; }
+.length-row .field-input { flex: none; width: 45px; }
+.cycle-row { gap: 6px; }
+.cycle-day { min-width: 54px; color: var(--secondary); font-size: 13px; }
+.cycle-picker { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 5px 4px; }
+.cycle-picker .chevron { width: 5px; height: 5px; }
+.reorder { width: 34px; min-height: 38px; flex: none; color: var(--accent); font-size: 19px; }

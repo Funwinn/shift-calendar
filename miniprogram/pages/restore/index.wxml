@@ -1,0 +1,13 @@
+<view class="screen editor">
+  <view class="title">恢复备份</view>
+  <view class="intro">粘贴 JSON 文本，或从微信聊天选择备份文件。</view>
+
+  <view class="section group">
+    <button class="row row-action tap" bindtap="chooseFile"><text class="row-main">选择 JSON 文件</text><view class="chevron" /></button>
+    <view wx:if="{{fileName}}" class="row"><text class="row-main wrap">{{fileName}}</text><button class="link tap" bindtap="clearInput">移除</button></view>
+    <view wx:else class="field"><textarea class="textarea json-input" value="{{source}}" maxlength="-1" placeholder="长按此处粘贴 JSON" placeholder-class="placeholder" bindinput="inputBackup" aria-label="JSON 备份文本" /></view>
+  </view>
+  <view class="hint">恢复会覆盖此设备上现有方案、调整和个人日程。</view>
+
+  <view class="footer"><button class="primary tap" bindtap="restore" disabled="{{!hasText}}">检查并恢复</button></view>
+</view>
