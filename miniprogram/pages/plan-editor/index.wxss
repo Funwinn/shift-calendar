@@ -1,4 +1,3 @@
-.picker-row { width: 100%; }
 .shift-hours { font-size: 13px; }
 .length-row .field-input { flex: none; width: 45px; }
 .cycle-row { gap: 6px; }

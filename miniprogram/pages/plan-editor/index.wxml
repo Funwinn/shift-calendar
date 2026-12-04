@@ -5,10 +5,10 @@
   <view class="section group">
     <view class="field"><text class="field-label">方案名称</text><input class="input" value="{{plan.name}}" maxlength="30" placeholder="例如 四班三倒" placeholder-class="placeholder" bindinput="inputName" aria-label="方案名称" /></view>
     <picker class="row" mode="date" value="{{plan.anchorDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="pickDate">
-      <view class="row picker-row"><text class="row-main">基准日期</text><text class="row-value">{{plan.anchorDate}}</text><view class="chevron" /></view>
+      <view class="row"><text class="row-main">基准日期</text><text class="row-value">{{plan.anchorDate}}</text><view class="chevron" /></view>
     </picker>
     <picker class="row" range="{{positions}}" value="{{plan.anchorPosition - 1}}" bindchange="pickAnchor">
-      <view class="row picker-row"><text class="row-main">基准日对应</text><text class="row-value">第 {{plan.anchorPosition}} 天</text><view class="chevron" /></view>
+      <view class="row"><text class="row-main">基准日对应</text><text class="row-value">第 {{plan.anchorPosition}} 天</text><view class="chevron" /></view>
     </picker>
   </view>
 
